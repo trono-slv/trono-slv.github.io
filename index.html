@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dott. Salvatore Trono">
+<meta name="copyright" content="© Dott. Salvatore Trono — Tutti i diritti riservati">
+<meta name="description" content="Corsi, teorie a schede e test di autovalutazione del Dott. Salvatore Trono: sicurezza sul lavoro, competenze digitali DigComp, privacy, impresa.">
+<title>Corsi e test — Dott. Salvatore Trono</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318212f'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EST%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="trono.css">
+<style>
+  .ix-wrap { max-width: 1100px; width: 100%; min-width: 0; box-sizing: border-box; margin: 0 auto; padding: 18px 16px 40px; }
+  .ix-hero { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px; margin-bottom: 18px; }
+  .ix-hero h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); line-height: 1.15; }
+  .ix-hero p { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+  .ix-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; max-width: 520px; }
+  .ix-stats div { background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+  .ix-stats b { font-size: 20px; display: block; }
+  .ix-stats span { font-size: 13px; color: var(--ink-2); }
+  .ix-filtri { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; scrollbar-width: none; }
+  .ix-filtri::-webkit-scrollbar { display: none; }
+  .ix-f { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .ix-f.on { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  .ix-cerca { width: 100%; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 0 14px; font: inherit; font-size: 16px; margin-bottom: 10px; box-sizing: border-box; }
+  .ix-sez { margin: 22px 0 10px; display: flex; align-items: center; gap: 10px; }
+  .ix-sez h2 { margin: 0; font-size: 20px; }
+  .ix-sez i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+  .ix-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .ix-card { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; }
+  .ix-card h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; }
+  .ix-card p { margin: 0 0 14px; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; flex: 1; }
+  .ix-tag { font-size: 12px; font-weight: 700; color: var(--c); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 6px; }
+  .ix-btn { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ix-btn a { flex: 1 1 120px; min-height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 15px; touch-action: manipulation; }
+  .ix-btn a.p { background: var(--c); color: #fff; }
+  .ix-btn a.s { background: var(--bg); color: var(--ink); border: 1.5px solid var(--line); }
+  .ix-vuoto { color: var(--ink-2); padding: 20px 0; display: none; }
+  .ix-legale { margin-top: 30px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+  .ix-legale b { color: var(--ink); }
+  .ix-foot { text-align: center; color: var(--ink-3); font-size: 13px; padding: 18px 16px 28px; line-height: 1.5; }
+  .ix-card, .ix-hero { min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 400px) { .ix-griglia { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="tq-top">
+  <div class="tq-top-in" style="max-width:1100px">
+    <div class="tq-logo" style="background:#18212f">ST</div>
+    <div class="tq-author"><b>Dott. Salvatore Trono</b><span>Formatore · Sicurezza, competenze digitali, impresa</span></div>
+  </div>
+</header>
+<main class="ix-wrap">
+  <section class="ix-hero">
+    <h1>Corsi, teorie e test di autovalutazione</h1>
+    <p>Materiali didattici per i corsisti: teoria a schede da studiare anche dal telefono e test con domande estratte a caso, spiegazioni e riferimenti normativi.</p>
+    <div class="ix-stats" id="stats"></div>
+  </section>
+  <input type="search" class="ix-cerca" id="cerca" placeholder="🔍 Cerca un corso (es. magazzino, privacy, DigComp…)" aria-label="Cerca un corso">
+  <div class="ix-filtri" id="filtri" role="tablist"></div>
+  <div id="elenco"></div>
+  <p class="ix-vuoto" id="vuoto">Nessun corso trovato. Prova con un'altra parola.</p>
+  <section class="ix-legale">
+    <b>⚖️ Avviso legale — Riproduzione vietata.</b> Tutti i materiali raccolti in queste pagine sono opera del Dott. Salvatore Trono e sono protetti dalla Legge 22 aprile 1941 n. 633 (artt. 171 e seguenti). È vietato copiarli, riprodurli, diffonderli, modificarli o usarli, in tutto o in parte, senza espressa autorizzazione scritta dell'autore. I test hanno finalità didattica di autovalutazione e non sostituiscono la formazione obbligatoria né le verifiche ufficiali.
+  </section>
+</main>
+<footer class="ix-foot">© 2026 Dott. Salvatore Trono — Tutti i diritti riservati. Riproduzione, diffusione e uso vietati senza autorizzazione scritta dell'autore (L. 633/1941).</footer>
+<script>
+(function () {
+  var B = "https://trono-slv.github.io/";
+  var AREE = [
+    { id: "sicurezza", nome: "Sicurezza sul lavoro", c: "#e8590c" },
+    { id: "scu", nome: "Servizio Civile", c: "#c2410c" },
+    { id: "digcomp", nome: "Competenze digitali DigComp 2.2", c: "#1c64d1" },
+    { id: "privacy", nome: "Privacy e GDPR", c: "#0b8a7a" },
+    { id: "impresa", nome: "Impresa e gestione", c: "#6741d9" }
+  ];
+  var CORSI = [
+    { a: "sicurezza", t: "Formazione generale dei lavoratori — 4 ore", d: "Corso a schede in quattro blocchi: rischio e prevenzione, organizzazione aziendale, diritti e doveri, organi di vigilanza.", l: [["Corso", "SSL-formazione-base-4-ore/"], ["Test finale", "SSL-formazione-base-4-ore/test.html"]] },
+    { a: "sicurezza", t: "Sicurezza sul lavoro — Test base", d: "Test sui concetti della formazione generale, aggiornato all'Accordo Stato-Regioni 2025.", l: [["Test", "test-SSL---BASE/"], ["Teoria", "test-SSL---BASE/teoria.html"]] },
+    { a: "sicurezza", t: "Trivia della formazione generale", d: "La sfida a punti con bonus velocità e classifica del giorno.", l: [["Gioca", "Trivia_formazione_generale/"], ["Classifica", "Trivia_formazione_generale/leaderboard.html"]] },
+    { a: "sicurezza", t: "Rischi in magazzino", d: "Manuale a schede sui rischi del magazzino e test sui rischi specifici.", l: [["Teoria", "Valutazione-dei-rischi-in-magazzino/"], ["Test", "Test-rischi-specifici-magazzino/"]] },
+    { a: "sicurezza", t: "Carrelli elevatori — Addetto alla conduzione", d: "Simulazione del test per carrellisti con teoria a schede.", l: [["Test", "Simulazione-test-addetto-alla-guida-di-carrelli-elevatori-semoventi-con-conducente-a-bordo/"], ["Teoria", "Simulazione-test-addetto-alla-guida-di-carrelli-elevatori-semoventi-con-conducente-a-bordo/teoria.html"]] },
+    { a: "sicurezza", t: "Movimentazione manuale dei carichi", d: "Rischi per la schiena, tecniche corrette e normativa sulla MMC.", l: [["Test", "MMC/"], ["Teoria", "MMC/teoria.html"]] },
+    { a: "sicurezza", t: "Sicurezza nella ristorazione", d: "Cucina, sala, celle frigorifere, pulizia e HACCP: rischi e prevenzione.", l: [["Corso", "sicurezza_ristorazione/"], ["Test", "sicurezza_ristorazione/test.html"]] },
+    { a: "scu", t: "Modulo Zero — Rischi degli operatori volontari", d: "Formazione sui rischi del Servizio Civile Universale: teoria a schede e paniere di oltre 250 domande su tre livelli.", l: [["Test", "Modulo-Zero-SCU/"], ["Teoria", "Modulo-Zero-SCU/teoria.html"]] },
+    { a: "digcomp", t: "Area 1 — Informazioni e dati", d: "Navigare e cercare, valutare le fonti, gestire file e dati.", l: [["Test", "DigComp-2.2---AREA-1/"], ["Teoria", "DigComp-2.2---AREA-1/teoria.html"]] },
+    { a: "digcomp", t: "Area 2 — Comunicazione e collaborazione", d: "Email e PEC, servizi pubblici online, collaborazione, netiquette, identità digitale.", l: [["Test", "digicomp_area_2/"], ["Teoria", "digicomp_area_2/teoria.html"]] },
+    { a: "digcomp", t: "Area 3 — Creazione di contenuti", d: "Formati e accessibilità, rielaborazione, diritto d'autore e licenze, programmazione.", l: [["Test", "digicomp_area_3/"], ["Teoria", "digicomp_area_3/teoria.html"]] },
+    { a: "digcomp", t: "Area 4 — Sicurezza", d: "Proteggere dispositivi, dati personali, salute e ambiente.", l: [["Test", "digicomp-2.2---area-4/"], ["Teoria", "digicomp-2.2---area-4/teoria.html"]] },
+    { a: "digcomp", t: "Area 5 — Risolvere problemi", d: "Problemi tecnici, scelta degli strumenti, uso creativo, aggiornamento delle competenze.", l: [["Test", "digicomp-2.2-Area-5/"], ["Teoria", "digicomp-2.2-Area-5/teoria.html"]] },
+    { a: "privacy", t: "Protezione dei dati in ufficio", d: "Privacy e GDPR per segreteria, reception e amministrazione: 26 schede e test.", l: [["Corso", "Privacy-gdpr/"], ["Test", "Privacy-gdpr/test.html"]] },
+    { a: "impresa", t: "Business Model Canvas e Lean Startup", d: "I 9 blocchi del Canvas, proposta di valore, MVP, esperimenti, metriche e pivot.", l: [["Test", "business-model-canvas/"], ["Teoria", "business-model-canvas/teoria.html"]] },
+    { a: "impresa", t: "Simulazione Magazzino", d: "Gestionale di magazzino didattico con esercitazione guidata: articoli, carichi, scarichi, DDT e ordini.", l: [["Apri la simulazione", "simulazione-magazzino/"]] }
+  ];
+  var filtro = "", testo = "";
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  var areaDi = {}; AREE.forEach(function (a) { areaDi[a.id] = a; });
+  document.getElementById("stats").innerHTML =
+    "<div><b>" + CORSI.length + "</b><span>corsi e test</span></div>" +
+    "<div><b>" + AREE.length + "</b><span>aree tematiche</span></div>" +
+    "<div><b>📱</b><span>anche da telefono</span></div>";
+  var fb = document.getElementById("filtri");
+  [{ id: "", nome: "Tutti" }].concat(AREE).forEach(function (a) {
+    var b = el("button", "ix-f" + (a.id === "" ? " on" : ""), a.nome.replace("Competenze digitali ", ""));
+    b.type = "button";
+    b.addEventListener("click", function () {
+      filtro = a.id;
+      fb.querySelectorAll(".ix-f").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on"); disegna();
+    });
+    fb.appendChild(b);
+  });
+  document.getElementById("cerca").addEventListener("input", function () { testo = this.value.trim().toLowerCase(); disegna(); });
+  function disegna() {
+    var box = document.getElementById("elenco"); box.innerHTML = ""; var n = 0;
+    AREE.forEach(function (a) {
+      if (filtro && filtro !== a.id) return;
+      var lista = CORSI.filter(function (c) { return c.a === a.id && (!testo || (c.t + " " + c.d + " " + a.nome).toLowerCase().indexOf(testo) >= 0); });
+      if (!lista.length) return;
+      var h = el("div", "ix-sez"); h.innerHTML = '<i style="background:' + a.c + '"></i><h2>' + a.nome + "</h2>"; box.appendChild(h);
+      var g = el("div", "ix-griglia");
+      lista.forEach(function (c) {
+        n++;
+        var k = el("article", "ix-card"); k.style.setProperty("--c", a.c);
+        var btn = c.l.map(function (x, i) { return '<a class="' + (i ? "s" : "p") + '" href="' + B + x[1] + '">' + x[0] + "</a>"; }).join("");
+        k.innerHTML = '<div class="ix-tag">' + a.nome + "</div><h3>" + c.t + "</h3><p>" + c.d + '</p><div class="ix-btn">' + btn + "</div>";
+        g.appendChild(k);
+      });
+      box.appendChild(g);
+    });
+    document.getElementById("vuoto").style.display = n ? "none" : "block";
+  }
+  disegna();
+})();
+</script>
+</body>
+</html>
